@@ -2,10 +2,10 @@ import streamlit as st
 import pickle
 import pandas as pd
 
-movie_list = pickle.load(open('data\movie_dict.pkl', 'rb'))
+movie_list = pickle.load(open('data/movie_dict.pkl', 'rb'))
 movies = pd.DataFrame(movie_list)
 
-similarity = pickle.load(open('model\similarity_top10.pkl', 'rb'))
+similarity = pickle.load(open('model/similarity_top10.pkl', 'rb'))
 
 
 
