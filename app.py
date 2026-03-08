@@ -1,12 +1,6 @@
 import streamlit as st
 import pickle
 import pandas as pd
-import os
-from dotenv import load_dotenv
-import requests
-load_dotenv()
-
-API_TOKEN = os.getenv("API_KEY")
 
 movie_list = pickle.load(open('data\movie_dict.pkl', 'rb'))
 movies = pd.DataFrame(movie_list)
@@ -22,9 +16,7 @@ def recommend(movie):
     recommended_indices = similarity[movie_index][:5]
 
     recommendations = []
-    recommend_movies_poster = []
-    for i in recommended_indices:
-        movie_id = movies.iloc[i].id  
+    for i in recommended_indices: 
         recommendations.append(movies.iloc[i].title)
         
 
@@ -46,22 +38,8 @@ selected_movie = st.selectbox(
     'Select a movie to get recommendations:',
     movies['title'].values)
 
-if st.button('Recommend'):
-    names, posters = recommend(selected_movie)
 
-    col1, col2, col3, col4, col5 = st.columns(5)
-    with col1:
-        st.header(names[0])
-        st.image(posters[0])
-    with col2:
-        st.header(names[1])
-        st.image(posters[1])
-    with col3:
-        st.header(names[2])
-        st.image(posters[2])
-    with col4:
-        st.header(names[3])
-        st.image(posters[3])
-    with col5:
-        st.header(names[4])
-        st.image(posters[4])               
+if st.button('Recommend'):
+    recomend_movie = recommend(selected_movie )
+    for i in recomend_movie:
+        st.write(i)             
